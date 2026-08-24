@@ -8,5 +8,6 @@
   "categorizeByGroup": true,
   "githubPages": true,
   "hideGenerator": false,
-  "plugin": []
+  "plugin": ["typedoc-rhineai-theme"],
+  "theme": "typedoc-rhineai-theme"
 }

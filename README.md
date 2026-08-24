@@ -150,6 +150,14 @@ A GitHub Actions workflow is included at `.github/workflows/deploy-docs.yml`.
 
 ---
 
+## 👤 Credits & Attribution
+
+- **Original Author & Maintainer**: [Riccardo Debellini](https://github.com/riccardodebellini)
+- **Development**: Originally designed by Riccardo Debellini and extracted, refactored, and documented primarily with AI assistance.
+
+---
+
 ## License
 
 MIT
+
