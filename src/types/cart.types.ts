@@ -1,85 +1,82 @@
 /**
- * Represents a single product entity from the store/catalog API.
+ * Product entity reflecting the database schema.
  */
 export interface Product {
-  /** Unique product identifier */
-  id: number;
-  /** Name/Title of the product */
-  title: string;
-  /** Unit price of the product */
-  price: number;
-  /** Detailed description of the product */
-  description: string;
-  /** Category name the product belongs to */
-  category: string;
-  /** Image URL representing the product */
-  image: string;
-  /** Optional product rating object */
-  rating?: {
-    rate: number;
-    count: number;
-  };
+  /** Unique UUID identifier from DB */
+  id: string;
+  /** Product name ('nome' text column in DB) */
+  nome: string;
+  /** Product price ('prezzo' numeric column in DB) */
+  prezzo: number;
+  /** Array of tag UUIDs ('tags' uuid[] column in DB) */
+  tags?: string[];
+  /** Size options list string ('lista_taglie' text column in DB, e.g. "L, M, S, XL, XS, XXL") */
+  lista_taglie?: string;
 }
 
 /**
- * Represents an item stored inside the shopping cart.
+ * Item stored inside the shopping cart.
  */
 export interface CartItem {
-  /** The full product details associated with this item */
+  /** Full product details */
   product: Product;
-  /** The quantity of this product currently in the cart */
+  /** Quantity of this item in cart */
   quantity: number;
+  /** Selected size variant if applicable */
+  selectedSize?: string;
 }
 
 /**
- * Interface defining the shape of the Shopping Cart Context value and actions.
+ * Interface defining Shopping Cart Context value and action methods.
  */
 export interface CartContextValue {
-  /** List of all items currently in the shopping cart */
+  /** List of cart items */
   cartItems: CartItem[];
   
-  /** Total monetary value of all items in the cart */
+  /** Total cost of all items in cart */
   cartTotal: number;
   
-  /** Total count of items in the cart (sum of quantities) */
+  /** Total item count in cart */
   cartCount: number;
   
   /**
-   * Adds a product to the cart. If the product already exists, increments its quantity by 1.
-   * @param product Product to add
+   * Adds a product to the cart. If product with matching ID and selectedSize already exists, increments quantity.
+   * @param product Product entity to add
+   * @param selectedSize Optional size selection string
    */
-  addToCart: (product: Product) => void;
+  addToCart: (product: Product, selectedSize?: string) => void;
   
   /**
-   * Removes a product entirely from the cart by its ID.
-   * @param productId ID of the product to remove
+   * Removes a product from the cart by ID (and optional size).
+   * @param productId Unique product UUID
+   * @param selectedSize Optional size selection
    */
-  removeFromCart: (productId: number) => void;
+  removeFromCart: (productId: string, selectedSize?: string) => void;
   
   /**
-   * Updates the quantity of a specific product in the cart.
-   * If quantity is less than or equal to 0, the item is removed.
-   * @param productId ID of the product to update
+   * Updates quantity for a specific item in the cart. Removes item if quantity <= 0.
+   * @param productId Unique product UUID
    * @param quantity New quantity target
+   * @param selectedSize Optional size selection
    */
-  updateCartItemQuantity: (productId: number, quantity: number) => void;
+  updateCartItemQuantity: (productId: string, quantity: number, selectedSize?: string) => void;
   
   /**
-   * Clears all items from the shopping cart.
+   * Clears all items from the cart.
    */
   clearCart: () => void;
 }
 
 /**
- * Props for the CartProvider component.
+ * Props for CartProvider component.
  */
 export interface CartProviderProps {
-  /** React children elements wrapped by the provider */
+  /** React child elements */
   children: React.ReactNode;
   
   /** Optional initial cart items array */
   initialItems?: CartItem[];
   
-  /** Optional callback invoked whenever the cart content changes */
+  /** Optional callback invoked whenever cart state changes */
   onCartChange?: (items: CartItem[]) => void;
 }
