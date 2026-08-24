@@ -1,0 +1,39 @@
+{
+  "name": "shopping-cart",
+  "version": "1.0.0",
+  "description": "Clean, headless Next.js shopping cart logic package containing React Context state management, API services, utilities, and TypeScript definitions.",
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "docs": "typedoc"
+  },
+  "keywords": [
+    "nextjs",
+    "react",
+    "shopping-cart",
+    "cart-context",
+    "ecommerce",
+    "headless"
+  ],
+  "peerDependencies": {
+    "next": ">=13.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typedoc": "^0.28.20",
+    "typescript": "^5.0.0"
+  }
+}
